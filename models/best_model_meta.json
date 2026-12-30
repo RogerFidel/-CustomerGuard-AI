@@ -1,0 +1,38 @@
+{
+  "best_model": "XGBoost",
+  "model_path": "E:\\task 3\\CustomerGuard-AI\\models\\xgboost_pipeline.joblib",
+  "metrics": {
+    "accuracy": 0.9724,
+    "precision": 0.9118,
+    "recall": 0.9226,
+    "f1_score": 0.9172,
+    "roc_auc": 0.9835,
+    "pr_auc": 0.9646,
+    "training_time_sec": 0.607,
+    "tuning_time_sec": 11.58
+  },
+  "cv_summary": {
+    "f1_mean": 0.8657,
+    "f1_std": 0.0175,
+    "roc_auc_mean": 0.9706,
+    "recall_mean": 0.8469,
+    "precision_mean": 0.8859,
+    "accuracy_mean": 0.9564
+  },
+  "best_params": {
+    "subsample": 1.0,
+    "scale_pos_weight": 3.77,
+    "reg_lambda": 2.0,
+    "reg_alpha": 0.5,
+    "n_estimators": 500,
+    "min_child_weight": 1,
+    "max_depth": 7,
+    "learning_rate": 0.05,
+    "colsample_bytree": 1.0
+  },
+  "selection_reason": "XGBoost was selected over Random Forest based on minority-class F1-score (0.9172 vs 0.9012), ROC-AUC (0.9835 vs 0.9877), and Recall (0.9226 vs 0.9226) \u2014 avoiding accuracy-only bias on an imbalanced dataset.",
+  "risk_thresholds": {
+    "low_max": 0.35,
+    "high_min": 0.65
+  }
+}

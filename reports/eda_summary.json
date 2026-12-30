@@ -1,0 +1,489 @@
+{
+  "overview": {
+    "total_records": 5630,
+    "total_columns": 20,
+    "feature_columns": 18,
+    "numeric_columns": 13,
+    "categorical_columns": 5,
+    "duplicate_rows": 0,
+    "duplicate_customer_ids": 0,
+    "duplicate_feature_profiles": 556,
+    "unique_modeling_records": 5074,
+    "retained_customers": 4682,
+    "churned_customers": 948,
+    "churn_rate_pct": 16.84,
+    "class_imbalance_ratio": 4.94,
+    "total_missing_cells": 1856
+  },
+  "dtypes": {
+    "CustomerID": "int64",
+    "Churn": "int64",
+    "Tenure": "float64",
+    "PreferredLoginDevice": "object",
+    "CityTier": "int64",
+    "WarehouseToHome": "float64",
+    "PreferredPaymentMode": "object",
+    "Gender": "object",
+    "HourSpendOnApp": "float64",
+    "NumberOfDeviceRegistered": "int64",
+    "PreferedOrderCat": "object",
+    "SatisfactionScore": "int64",
+    "MaritalStatus": "object",
+    "NumberOfAddress": "int64",
+    "Complain": "int64",
+    "OrderAmountHikeFromlastYear": "float64",
+    "CouponUsed": "float64",
+    "OrderCount": "float64",
+    "DaySinceLastOrder": "float64",
+    "CashbackAmount": "float64"
+  },
+  "missing_values": [
+    {
+      "column": "DaySinceLastOrder",
+      "missing_count": 307,
+      "missing_pct": 5.45,
+      "dtype": "float64"
+    },
+    {
+      "column": "OrderAmountHikeFromlastYear",
+      "missing_count": 265,
+      "missing_pct": 4.71,
+      "dtype": "float64"
+    },
+    {
+      "column": "Tenure",
+      "missing_count": 264,
+      "missing_pct": 4.69,
+      "dtype": "float64"
+    },
+    {
+      "column": "OrderCount",
+      "missing_count": 258,
+      "missing_pct": 4.58,
+      "dtype": "float64"
+    },
+    {
+      "column": "CouponUsed",
+      "missing_count": 256,
+      "missing_pct": 4.55,
+      "dtype": "float64"
+    },
+    {
+      "column": "HourSpendOnApp",
+      "missing_count": 255,
+      "missing_pct": 4.53,
+      "dtype": "float64"
+    },
+    {
+      "column": "WarehouseToHome",
+      "missing_count": 251,
+      "missing_pct": 4.46,
+      "dtype": "float64"
+    }
+  ],
+  "category_standardization": {
+    "PreferredLoginDevice": {
+      "raw_unique": [
+        "Computer",
+        "Mobile Phone",
+        "Phone"
+      ],
+      "cleaned_unique": [
+        "Computer",
+        "Mobile Phone"
+      ],
+      "mapping": {
+        "Phone": "Mobile Phone"
+      }
+    },
+    "PreferredPaymentMode": {
+      "raw_unique": [
+        "CC",
+        "COD",
+        "Cash on Delivery",
+        "Credit Card",
+        "Debit Card",
+        "E wallet",
+        "UPI"
+      ],
+      "cleaned_unique": [
+        "Cash on Delivery",
+        "Credit Card",
+        "Debit Card",
+        "E wallet",
+        "UPI"
+      ],
+      "mapping": {
+        "CC": "Credit Card",
+        "COD": "Cash on Delivery"
+      }
+    },
+    "PreferedOrderCat": {
+      "raw_unique": [
+        "Fashion",
+        "Grocery",
+        "Laptop & Accessory",
+        "Mobile",
+        "Mobile Phone",
+        "Others"
+      ],
+      "cleaned_unique": [
+        "Fashion",
+        "Grocery",
+        "Laptop & Accessory",
+        "Mobile Phone",
+        "Others"
+      ],
+      "mapping": {
+        "Mobile": "Mobile Phone"
+      }
+    }
+  },
+  "outliers_iqr": [
+    {
+      "column": "OrderCount",
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "iqr": 2.0,
+      "lower_fence": -2.0,
+      "upper_fence": 6.0,
+      "min": 1.0,
+      "max": 16.0,
+      "outlier_count": 703,
+      "outlier_pct": 13.09
+    },
+    {
+      "column": "CouponUsed",
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "iqr": 1.0,
+      "lower_fence": -0.5,
+      "upper_fence": 3.5,
+      "min": 0.0,
+      "max": 16.0,
+      "outlier_count": 629,
+      "outlier_pct": 11.7
+    },
+    {
+      "column": "CashbackAmount",
+      "q1": 145.77,
+      "median": 163.28,
+      "q3": 196.39,
+      "iqr": 50.62,
+      "lower_fence": 69.84,
+      "upper_fence": 272.33,
+      "min": 0.0,
+      "max": 324.99,
+      "outlier_count": 438,
+      "outlier_pct": 7.78
+    },
+    {
+      "column": "NumberOfDeviceRegistered",
+      "q1": 3.0,
+      "median": 4.0,
+      "q3": 4.0,
+      "iqr": 1.0,
+      "lower_fence": 1.5,
+      "upper_fence": 5.5,
+      "min": 1.0,
+      "max": 6.0,
+      "outlier_count": 397,
+      "outlier_pct": 7.05
+    },
+    {
+      "column": "DaySinceLastOrder",
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 7.0,
+      "iqr": 5.0,
+      "lower_fence": -5.5,
+      "upper_fence": 14.5,
+      "min": 0.0,
+      "max": 46.0,
+      "outlier_count": 62,
+      "outlier_pct": 1.16
+    },
+    {
+      "column": "OrderAmountHikeFromlastYear",
+      "q1": 13.0,
+      "median": 15.0,
+      "q3": 18.0,
+      "iqr": 5.0,
+      "lower_fence": 5.5,
+      "upper_fence": 25.5,
+      "min": 11.0,
+      "max": 26.0,
+      "outlier_count": 33,
+      "outlier_pct": 0.62
+    },
+    {
+      "column": "HourSpendOnApp",
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 3.0,
+      "iqr": 1.0,
+      "lower_fence": 0.5,
+      "upper_fence": 4.5,
+      "min": 0.0,
+      "max": 5.0,
+      "outlier_count": 6,
+      "outlier_pct": 0.11
+    },
+    {
+      "column": "Tenure",
+      "q1": 2.0,
+      "median": 9.0,
+      "q3": 16.0,
+      "iqr": 14.0,
+      "lower_fence": -19.0,
+      "upper_fence": 37.0,
+      "min": 0.0,
+      "max": 61.0,
+      "outlier_count": 4,
+      "outlier_pct": 0.07
+    },
+    {
+      "column": "NumberOfAddress",
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 6.0,
+      "iqr": 4.0,
+      "lower_fence": -4.0,
+      "upper_fence": 12.0,
+      "min": 1.0,
+      "max": 22.0,
+      "outlier_count": 4,
+      "outlier_pct": 0.07
+    },
+    {
+      "column": "WarehouseToHome",
+      "q1": 9.0,
+      "median": 14.0,
+      "q3": 20.0,
+      "iqr": 11.0,
+      "lower_fence": -7.5,
+      "upper_fence": 36.5,
+      "min": 5.0,
+      "max": 127.0,
+      "outlier_count": 2,
+      "outlier_pct": 0.04
+    },
+    {
+      "column": "CityTier",
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 3.0,
+      "iqr": 2.0,
+      "lower_fence": -2.0,
+      "upper_fence": 6.0,
+      "min": 1.0,
+      "max": 3.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    {
+      "column": "SatisfactionScore",
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 4.0,
+      "iqr": 2.0,
+      "lower_fence": -1.0,
+      "upper_fence": 7.0,
+      "min": 1.0,
+      "max": 5.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    {
+      "column": "Complain",
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "iqr": 1.0,
+      "lower_fence": -1.5,
+      "upper_fence": 2.5,
+      "min": 0.0,
+      "max": 1.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    }
+  ],
+  "correlations_with_churn": {
+    "Tenure": -0.3378,
+    "Complain": 0.2502,
+    "DaySinceLastOrder": -0.1559,
+    "CashbackAmount": -0.1541,
+    "NumberOfDeviceRegistered": 0.1079,
+    "SatisfactionScore": 0.1055,
+    "CityTier": 0.0847,
+    "EngagementScore": 0.08,
+    "WarehouseToHome": 0.0695,
+    "CashbackPerOrder": -0.0572,
+    "NumberOfAddress": 0.0439,
+    "OrderCount": -0.024,
+    "HourSpendOnApp": 0.0188,
+    "OrderAmountHikeFromlastYear": -0.0071,
+    "CouponUsageRate": 0.0029,
+    "CouponUsed": -0.0014
+  },
+  "engagement_comparison": {
+    "0": {
+      "Tenure": 11.405,
+      "HourSpendOnApp": 2.929,
+      "NumberOfDeviceRegistered": 3.639,
+      "OrderCount": 2.993,
+      "DaySinceLastOrder": 4.71,
+      "CashbackAmount": 180.635,
+      "SatisfactionScore": 3.001,
+      "EngagementScore": 10.881,
+      "Complain": 0.234
+    },
+    "1": {
+      "Tenure": 3.86,
+      "HourSpendOnApp": 2.964,
+      "NumberOfDeviceRegistered": 3.935,
+      "OrderCount": 2.808,
+      "DaySinceLastOrder": 3.223,
+      "CashbackAmount": 160.371,
+      "SatisfactionScore": 3.39,
+      "EngagementScore": 11.863,
+      "Complain": 0.536
+    }
+  },
+  "segments": {
+    "by_complain": [
+      {
+        "Complain": 0,
+        "count": 4026,
+        "mean": 0.1092896174863388
+      },
+      {
+        "Complain": 1,
+        "count": 1604,
+        "mean": 0.3167082294264339
+      }
+    ],
+    "by_tenure_group": [
+      {
+        "TenureGroup": "Developing (4-12m)",
+        "count": 2174,
+        "mean": 0.09199632014719411
+      },
+      {
+        "TenureGroup": "Established (13-24m)",
+        "count": 1467,
+        "mean": 0.06475800954328562
+      },
+      {
+        "TenureGroup": "Loyal (25m+)",
+        "count": 429,
+        "mean": 0.0
+      },
+      {
+        "TenureGroup": "New (0-3m)",
+        "count": 1560,
+        "mean": 0.4185897435897436
+      }
+    ],
+    "by_order_category": [
+      {
+        "PreferedOrderCat": "Mobile Phone",
+        "count": 2080,
+        "mean": 0.27403846153846156
+      },
+      {
+        "PreferedOrderCat": "Fashion",
+        "count": 826,
+        "mean": 0.1549636803874092
+      },
+      {
+        "PreferedOrderCat": "Laptop & Accessory",
+        "count": 2050,
+        "mean": 0.1024390243902439
+      },
+      {
+        "PreferedOrderCat": "Others",
+        "count": 264,
+        "mean": 0.07575757575757576
+      },
+      {
+        "PreferedOrderCat": "Grocery",
+        "count": 410,
+        "mean": 0.04878048780487805
+      }
+    ],
+    "by_marital_status": [
+      {
+        "MaritalStatus": "Single",
+        "count": 1796,
+        "mean": 0.267260579064588
+      },
+      {
+        "MaritalStatus": "Divorced",
+        "count": 848,
+        "mean": 0.14622641509433962
+      },
+      {
+        "MaritalStatus": "Married",
+        "count": 2986,
+        "mean": 0.11520428667113194
+      }
+    ],
+    "by_payment_mode": [
+      {
+        "PreferredPaymentMode": "Cash on Delivery",
+        "count": 514,
+        "mean": 0.2490272373540856
+      },
+      {
+        "PreferredPaymentMode": "E wallet",
+        "count": 614,
+        "mean": 0.2280130293159609
+      },
+      {
+        "PreferredPaymentMode": "UPI",
+        "count": 414,
+        "mean": 0.17391304347826086
+      },
+      {
+        "PreferredPaymentMode": "Debit Card",
+        "count": 2314,
+        "mean": 0.15384615384615385
+      },
+      {
+        "PreferredPaymentMode": "Credit Card",
+        "count": 1774,
+        "mean": 0.14205186020293123
+      }
+    ],
+    "by_satisfaction": [
+      {
+        "SatisfactionScore": 1,
+        "count": 1164,
+        "mean": 0.11512027491408934
+      },
+      {
+        "SatisfactionScore": 2,
+        "count": 586,
+        "mean": 0.12627986348122866
+      },
+      {
+        "SatisfactionScore": 3,
+        "count": 1698,
+        "mean": 0.17196702002355713
+      },
+      {
+        "SatisfactionScore": 4,
+        "count": 1074,
+        "mean": 0.1713221601489758
+      },
+      {
+        "SatisfactionScore": 5,
+        "count": 1108,
+        "mean": 0.23826714801444043
+      }
+    ]
+  }
+}

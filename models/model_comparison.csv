@@ -1,0 +1,3 @@
+Model,Accuracy,Precision,Recall,F1-Score,ROC-AUC,PR-AUC,CV F1 Mean,CV ROC-AUC Mean,Fit Time (s),Tuning Time (s),Selected Best
+Random Forest,0.9665,0.8807,0.9226,0.9012,0.9877,0.9612,0.8306,0.9676,0.546,32.64,False
+XGBoost,0.9724,0.9118,0.9226,0.9172,0.9835,0.9646,0.8657,0.9706,0.607,11.58,True
